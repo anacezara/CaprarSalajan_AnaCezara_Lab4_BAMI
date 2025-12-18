@@ -6,18 +6,22 @@ namespace CaprarSalajan_AnaCezaraLab4.Controllers
 {
     public class TimePredictionController : Controller
     {
+        [HttpGet]
+        public IActionResult Time()
+        {
+            ViewBag.Time = null;
+            return View(new TimePredictionModel.ModelInput
+            {
+                Payment_type = "CSH"
+            });
+        }
+
+        [HttpPost]
         public IActionResult Time(ModelInput input)
         {
-            // Load the model
-            MLContext mlContext = new MLContext();
-            // Create prediction engine related to the loaded trained model
-            ITransformer mlModel =
-                mlContext.Model.Load(@"TimePredictionModel.mlnet", out var modelInputSchema);
-            var predEngine = mlContext.Model
-                .CreatePredictionEngine<ModelInput, ModelOutput>(mlModel);
-            // Predict trip time
-            ModelOutput result = predEngine.Predict(input);
+            var result = TimePredictionModel.Predict(input);
             ViewBag.Time = result.Score;
+
             return View(input);
         }
     }

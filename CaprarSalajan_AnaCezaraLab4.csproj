@@ -12,6 +12,7 @@
     </PackageReference>
     <PackageReference Include="Microsoft.ML.LightGbm" Version="5.0.0" />
     <PackageReference Include="Plotly.NET" Version="2.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.0" />
   </ItemGroup>
   <ItemGroup Label="PricePredictionModel">
     <None Include="PricePredictionModel.mlnet">
